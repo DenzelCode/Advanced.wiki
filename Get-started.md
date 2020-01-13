@@ -51,3 +51,5 @@ class mainController extends Controller {
 }
 
 ```
+Now we can access the main URL and get this:
+[Main page](https://i.imgur.com/mkPLAtw.png)
