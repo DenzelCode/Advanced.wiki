@@ -51,5 +51,11 @@ class mainController extends Controller {
 }
 
 ```
-Now we can access the main URL and get this:
+Now we can access the main "/" URL and get this:
 ![Main page](https://i.imgur.com/mkPLAtw.png)
+"/nonExistingURL" and get this:
+![404](https://i.imgur.com/9FPr1Gh.png)
+"/testing" and get this:
+![testing](https://i.imgur.com/6M2CumM.png)
+"/testing/DenzelCode" and get this:
+![testing DenzelCode](https://i.imgur.com/oJ8V269.png)
