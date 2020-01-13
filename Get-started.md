@@ -5,7 +5,7 @@ To get started it's easy, you just have to have an apache server started, or a s
 ## Welcome to the Advanced family
 Now you have Advanced Micro Framework set up into your server, now we have to set up your project, firs, create a file named **Project.php** on **/project/Project.php**
 
-`
+```php
 <?php 
 /**
  * Advanced microFramework
@@ -34,4 +34,4 @@ class Project extends BaseProject {
         self::initRouter();
     }
 }
-`
+```
