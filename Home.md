@@ -14,4 +14,4 @@ Advanced Micro Framework is a framework that can make your life in PHP easier, A
 * Xampp [Windows](https://www.apachefriends.org/xampp-files/7.1.4/xampp-win32-7.1.4-0-VC14-installer.exe) | [Linux](https://www.apachefriends.org/xampp-files/7.1.4/xampp-linux-x64-7.1.4-0-installer.run), **IIS** or **Hosting**
 
 ## Most revelant documentation
-[Get started](https://github.com/DenzelCode/Advanced/wiki/)
+[Get started](https://github.com/DenzelCode/Advanced/wiki/Get-started)
