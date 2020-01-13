@@ -16,21 +16,9 @@ Now you have Advanced Micro Framework set up into your server, now we have to se
 
 namespace project;
 
-use advanced\Bootstrap;
-use advanced\project\Project as BaseProject;
-use advanced\body\template\TemplateProvider;
-
 class Project extends BaseProject {
 
     public function init() : void {
-        // Setup config
-        self::setConfig(Bootstrap::getConfig());
-
-        // Set all elements on the web section of the config into all templates parameters
-        // Example: {@name}, {@cdn}, etc.
-        TemplateProvider::setParameters(self::getConfig()->get('web'));
-
-        // Init router
         self::initRouter();
     }
 }
