@@ -7,12 +7,6 @@ Now you have Advanced Micro Framework set up into your server, now we have to se
 
 ```php
 <?php 
-/**
- * Advanced microFramework
- * -
- * @copyright Copyright (c) 2019 Advanced microFramework
- * @author    Advanced microFramework Team (Denzel Code, Soull Darknezz)
- */
 
 namespace project;
 
@@ -23,3 +17,6 @@ class Project extends BaseProject {
     }
 }
 ```
+
+Now that we have it set up, we can process into create our first controller/router, create a file named **mainController.php** on **/project/controllers/mainController.php**
+
