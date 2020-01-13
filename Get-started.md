@@ -12,6 +12,9 @@ namespace project;
 
 use advanced\project\Project as BaseProject;
 
+/**
+* Project class
+*/
 class Project extends BaseProject {
 
     public function init() : void {
