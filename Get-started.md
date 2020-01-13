@@ -59,3 +59,5 @@ Now we can access the main "/" URL and get this:
 ![testing](https://i.imgur.com/6M2CumM.png)
 "/testing/DenzelCode" and get this:
 ![testing DenzelCode](https://i.imgur.com/oJ8V269.png)
+
+That's it! that easy was to create a project in Advanced, now continue reading the documentation and learn how to use Advanced professionally!
