@@ -22,7 +22,7 @@ class Project extends BaseProject {
     }
 
     public function getName(): string {
-        return "Testing";
+        return "Project Name";
     }
 }
 ```
