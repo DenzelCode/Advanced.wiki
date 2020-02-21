@@ -39,14 +39,11 @@ $database->setTable("names")->addColumns([
 ]);
 ```
 
-### Add columns
+### Drop columns
 ```php
 $database = Project::getDatabase();
 
-$database->setTable("names")->addColumns([
-    'middle' => 'varchar(255)',
-    "last" => "varchar(255)"
-]);
+$database->setTable("names")->dropColumns(["middle", "last"]);
 ```
 
 ### Drop a table
