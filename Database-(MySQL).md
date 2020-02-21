@@ -62,8 +62,9 @@ Select with where:
 $database = Project::getDatabase();
 
 $filteredId = 5;
+$filteredName = "Denzel"
 
-$select = $database->setTable("names")->select(['*'], "WHERE id = ?", [$filteredId]);
+$select = $database->setTable("names")->select(['*'], "WHERE id = ? AND name = ?", [$filteredId, $filteredName]);
 
 $data = $select->fetch();
 
