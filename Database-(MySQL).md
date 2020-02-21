@@ -20,6 +20,7 @@ Then it'll update the Bootstrap::getDatabase() method and you will be able to ac
 Now we are able to use our database all around the project.
 
 ### Creating a table
+Create a table with the columns in the array
 ```php
 $database = Project::getDatabase();
 
@@ -30,6 +31,7 @@ $database->setTable("names")->create([
 ```
 
 ### Add columns
+Add columns into a table
 ```php
 $database = Project::getDatabase();
 
@@ -46,6 +48,7 @@ if ($add) {
 ```
 
 ### Drop columns
+Delete columns from a table
 ```php
 $database = Project::getDatabase();
 
@@ -59,6 +62,7 @@ if ($drop) {
 ```
 
 ### Drop a table
+Delete the table
 ```php
 $database = Project::getDatabase();
 
@@ -66,6 +70,7 @@ $database->setTable("names")->drop();
 ```
 
 ### Truncate a table
+Delete all data from the table
 ```php
 $database = Project::getDatabase();
 
@@ -101,6 +106,7 @@ echo $data['name'];
 ```
 
 ### Insert data
+Insert data into a table
 ```php
 $database = Project::getDatabase();
 
@@ -116,6 +122,7 @@ if ($insert) {
 ```
 
 ### Update data
+Modify data from a table
 ```php
 $database = Project::getDatabase();
 
@@ -131,6 +138,7 @@ if ($update) {
 ```
 
 ### Delete data
+Delete data from a table
 ```php
 $database = Project::getDatabase();
 
@@ -140,5 +148,51 @@ if ($delete) {
     echo "Name deleted";
 } else {
     echo "Name coudn't be deleted";
+}
+```
+
+### Import table
+This method creates all the tables listed if they not exist
+```php
+$database = Project::getDatabase();
+
+try {
+    $import = $database->import([
+        "test" => [[
+            "id" => "int(11) PRIMARY KEY AUTO_INCREMENT",
+            "name" => "text",
+            "description" => "text",
+            "timestamp" => "double(50, 0) DEFAULT 0"
+        ],
+
+        "test2" => [[
+            "id" => "int(11) PRIMARY KEY AUTO_INCREMENT",
+            "name" => "text",
+            "description" => "text",
+            "timestamp" => "double(50, 0) DEFAULT 0"
+        ]
+    ]);
+} catch (DatabaseException $e) {
+    die($e->getMessage());
+}
+```
+
+### Update import table
+This method add columns into the tables if they are not in the table
+```php
+$database = Project::getDatabase();
+
+try {
+    $import = $database->updateImport([
+        "test" => [[
+            "new_column" => "varchar(255)"
+        ],
+
+        "test2" => [[
+            "new_column" => "varchar(255)"
+        ]
+    ]);
+} catch (DatabaseException $e) {
+    die($e->getMessage());
 }
 ```
