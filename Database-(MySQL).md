@@ -1,4 +1,4 @@
-## Database (MySQL)
+## Initialize
 
 To get started with the Database, you got to have a **MySQL Server** running, then we have to open the **/project/Project.php** file and add the following code into the **init** method.
 
@@ -13,3 +13,30 @@ try {
 }
 ```
 
+Then it'll update the Bootstrap::getDatabase() method and you will be able to access the database from that method and Project::getDatabase().
+
+Now we are able to use our database all around the project.
+
+### Creating a table
+```php
+$database = Project::getDatabase();
+
+$database->setTable("names")->create([
+    'id' => 'int(11) PRIMARY KEY AUTO_INCREMENT',
+    "name" => "varchar(255)"
+]);
+```
+
+### Drop a table
+```php
+$database = Project::getDatabase();
+
+$database->setTable("names")->drop();
+```
+
+### Truncate a table
+```php
+$database = Project::getDatabase();
+
+$database->setTable("names")->drop();
+```
