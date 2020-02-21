@@ -63,7 +63,7 @@ $database = Project::getDatabase();
 
 $filteredId = 5;
 
-$select = $database->setTable("names")->select(['*'], "WHERE id = ?", [5]);
+$select = $database->setTable("names")->select(['*'], "WHERE id = ?", [$filteredId]);
 
 $data = $select->fetch();
 
