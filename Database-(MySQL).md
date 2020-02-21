@@ -1,5 +1,7 @@
 ## Initialize
 
+The MySQL instance used by Advanced is **PDO**
+
 To get started with the Database, you got to have a **MySQL Server** running, then we have to open the **/project/Project.php** file and add the following code into the **init** method.
 
 ```php
@@ -38,5 +40,32 @@ $database->setTable("names")->drop();
 ```php
 $database = Project::getDatabase();
 
-$database->setTable("names")->drop();
+$database->setTable("names")->truncate();
+```
+
+### Select a table
+Regular selection:
+```php
+$database = Project::getDatabase();
+
+$select = $database->setTable("names")->select(['id', 'name']);
+
+$names = $select->fetchAll();
+
+foreach ($names as $name) {
+    echo "{$name}<br>";
+}
+```
+
+Select with where:
+```php
+$database = Project::getDatabase();
+
+$filteredId = 5;
+
+$select = $database->setTable("names")->select(['*'], "WHERE id = ?", [5]);
+
+$data = $select->fetch();
+
+echo $data['name'];
 ```
