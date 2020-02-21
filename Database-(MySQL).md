@@ -29,6 +29,26 @@ $database->setTable("names")->create([
 ]);
 ```
 
+### Add columns
+```php
+$database = Project::getDatabase();
+
+$database->setTable("names")->addColumns([
+    'middle' => 'varchar(255)',
+    "last" => "varchar(255)"
+]);
+```
+
+### Add columns
+```php
+$database = Project::getDatabase();
+
+$database->setTable("names")->addColumns([
+    'middle' => 'varchar(255)',
+    "last" => "varchar(255)"
+]);
+```
+
 ### Drop a table
 ```php
 $database = Project::getDatabase();
