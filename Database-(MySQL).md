@@ -70,3 +70,19 @@ $data = $select->fetch();
 
 echo $data['name'];
 ```
+
+### Insert data
+Regular selection:
+```php
+$database = Project::getDatabase();
+
+$insert = $database->setTable("names")->insert([
+    "name" => "Denzel"
+]);
+
+if ($insert) {
+    echo "Name inserted";
+} else {
+    echo "Name coudn't be inserted";
+}
+```
