@@ -72,7 +72,6 @@ echo $data['name'];
 ```
 
 ### Insert data
-Regular selection:
 ```php
 $database = Project::getDatabase();
 
@@ -84,5 +83,33 @@ if ($insert) {
     echo "Name inserted";
 } else {
     echo "Name coudn't be inserted";
+}
+```
+
+### Update data
+```php
+$database = Project::getDatabase();
+
+$update = $database->setTable("names")->update([
+    "name" => "Code"
+], "WHERE name = ?, ["Denzel"]);
+
+if ($update) {
+    echo "Name updated";
+} else {
+    echo "Name coudn't be updated";
+}
+```
+
+### Delete data
+```php
+$database = Project::getDatabase();
+
+$delete = $database->setTable("names")->delete("WHERE name = ?, ["Denzel"]);
+
+if ($delete) {
+    echo "Name deleted";
+} else {
+    echo "Name coudn't be deleted";
 }
 ```
