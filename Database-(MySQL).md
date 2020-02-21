@@ -33,17 +33,29 @@ $database->setTable("names")->create([
 ```php
 $database = Project::getDatabase();
 
-$database->setTable("names")->addColumns([
+$add = $database->setTable("names")->addColumns([
     'middle' => 'varchar(255)',
     "last" => "varchar(255)"
 ]);
+
+if ($add) {
+    echo "Columns added";
+} else {
+    echo "Columns coudn't be added";
+}
 ```
 
 ### Drop columns
 ```php
 $database = Project::getDatabase();
 
-$database->setTable("names")->dropColumns(["middle", "last"]);
+$drop = $database->setTable("names")->dropColumns(["middle", "last"]);
+
+if ($drop) {
+    echo "Columns dropped";
+} else {
+    echo "Columns coudn't be dropped";
+}
 ```
 
 ### Drop a table
