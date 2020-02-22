@@ -31,8 +31,8 @@ class mainController extends Controller {
 ```
 
 Now test the routes by accessing these URLs:
-`
+```
 "/" or "/index" (stands for /index)
 "/test" 
 "/whateverUrlThatDoesntExist" (Every URL that doesn't exists will stand for error 404)
-`
+```
