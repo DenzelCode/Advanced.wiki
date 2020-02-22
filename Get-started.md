@@ -3,7 +3,7 @@
 To get started it's easy, you just have to have an apache server started, or a server that runs PHP, for example, **XAMPP** or **IIS**, then just download and extract the source code from Advanced into the root directory of your server and that's it!
 
 ## Welcome to the Advanced family
-Now you have Advanced Micro Framework set up into your server, now we have to set up your project, firs, create a file named **Project.php** on **/project/Project.php**, create a class in it named **Project** extending the class **advanced\project\Project**.
+Now you have Advanced Micro Framework set up into your server, now we have to set up your project, firs, create a file named **Project.php** on **/project/Project.php**, creating a class in it named **Project** extending the class **advanced\project\Project**.
 
 ```php
 <?php 
@@ -27,7 +27,7 @@ class Project extends BaseProject {
 }
 ```
 
-Now that we have it set up, we can process into create our first controller/router, create a file named **mainController.php** on **/project/controllers/mainController.php** and create a class named **mainController** extending the class **advanced\controllers\Controller** (this will allow you to create routes from the root url.
+Now that we have it set up, we can process into creating our first controller/router, create a file named **mainController.php** on **/project/controllers/mainController.php** and create a class named **mainController** extending the class **advanced\controllers\Controller** (this will allow you to create routes from the root URL.
 
 ```php
 <?php 
