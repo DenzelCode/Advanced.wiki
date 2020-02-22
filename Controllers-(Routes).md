@@ -141,3 +141,13 @@ public function testing(string $method = Request::GET, $argument, string $second
     return "{$argument}, {$secondArgument}, {$thirdArgument}";
 }
 ```
+
+### Extra
+You can also declare a method without a returning type
+```php
+public function testing(string $method = Request::GET, string $argumentName = "Testing") {
+    echo "Test";
+
+    return "Argument passed: {$argumentName}";
+}
+```
