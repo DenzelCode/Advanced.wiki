@@ -8,21 +8,22 @@ To create main routes you will need to create a file named **mainController.php*
 namespace project\controllers;
 
 use advanced\controllers\Controller;
+use advanced\http\router\Request;
 
 /**
 * mainController class
 */
 class mainController extends Controller {
 
-    public function index(string $method = "*") : string {
+    public function index(string $method = Request::GENERAL) : string {
         return "First route";
     }
 
-    public function test(string $method = "*") : string {
+    public function test(string $method = Request::GENERAL) : string {
         return "Second route route";
     }
 
-    public function error404(string $method = "*") : string {
+    public function error404(string $method = Request::GENERAL) : string {
         return "Error 404";
     }
 }
