@@ -37,3 +37,18 @@ TemplateProvider::setParameters([
 
 echo TemplateProvider::get("testing");
 ```
+
+### Set parameter (Object) and use it on the template
+Set a parameter into the template.
+If you use {#= $user->getName() #} it will appear the name of the logged user.
+If you wanna give a standard PHP use to the parameter you can execute PHP code in templates like this:
+{# print($user->getName()) #}
+Everything between **{# #}** will be considered as PHP code.
+```php
+use advanced\body\TemplateProvider;
+use advanced\account\Auth;
+
+TemplateProvider::setParameter("user", Auth::getUser());
+
+echo TemplateProvider::get("testing");
+```
