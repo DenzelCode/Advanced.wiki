@@ -19,7 +19,7 @@ use advanced\http\router\Request;
 */
 class mainController extends Controller {
 
-    public function index(string $method = Request::GENERAL) : string {
+    public function index(string $method = Request::ALL) : string {
         return "First route";
     }
 
@@ -27,7 +27,7 @@ class mainController extends Controller {
         return "Second route route";
     }
 
-    public function error404(string $method = Request::GENERAL) : string {
+    public function error404(string $method = Request::ALL) : string {
         return "Error 404";
     }
 }
@@ -43,9 +43,9 @@ Now test the routes by accessing these URLs:
 
 ### Create secondary routes
 
-**What are the secondary routes?**  There are routes that are always with a suffix
+**What are the secondary routes?**  There are routes that are always with a suffix before the method, for example if the Class of the Controller is named **secondaryController**, /secondary will be the suffix of   all the routes within the class.
 
-To create secondary routes you will need to create a file named **secondaryController.php** on **/project/controllers/mainController.php** and create a class named **mainController** within the file extending the class **advanced\controllers\Controller**
+To create secondary routes you will need to create a file named **secondaryController.php** on **/project/controllers/secondaryController.php** and create a class named **secondaryController** within the file extending the class **advanced\controllers\Controller**
 
 ```php
 <?php 
@@ -56,20 +56,20 @@ use advanced\controllers\Controller;
 use advanced\http\router\Request;
 
 /**
-* mainController class
+* secondaryController class
 */
-class mainController extends Controller {
+class secondaryController extends Controller {
 
-    public function index(string $method = Request::GENERAL) : string {
-        return "First route";
+    public function index(string $method = Request::ALL) : string {
+        return "Testing";
     }
 
-    public function test(string $method = Request::GENERAL) : string {
-        return "Second route route";
+    public function testing(string $method = Request::GET) : string {
+        return "Testing URL";
     }
 
-    public function error404(string $method = Request::GENERAL) : string {
-        return "Error 404";
+    public function say(string $method = Request::GET, string $words = "Hello world") : string {
+        return $words;
     }
 }
 
@@ -77,7 +77,7 @@ class mainController extends Controller {
 
 Now test the routes by accessing these URLs:
 ```
-"/" or "/index" (stands for /index)
-"/test" 
-"/whateverUrlThatDoesntExist" (Every URL that doesn't exists will stand for error 404)
+"/secondary" or "/secondary/index"
+"/secondary/say" or "/secondary/say/WhateverTextYouWannaPut" 
+"/secondary/testing"
 ```
