@@ -86,24 +86,28 @@ Now test the routes by accessing these URLs:
 Method type is changeable, if you wanna change it you can change `Request::GET` into the method that you wanna use, either a string or a Request constant.
 
 Examples:
+This one only will work if method is GET.
 ```php
 public function testing(string $method = Request::GET) : string {
     return "Testing URL";
 }
 ```
 
+This one only will work if method is POST.
 ```php
 public function testing(string $method = Request::POST) : string {
     return "Testing URL";
 }
 ```
 
+This one will work on all method cases.
 ```php
 public function testing(string $method = Request::ALL) : string {
     return "Testing URL";
 }
 ```
 
+This one will only work if the method is either GET or POST.
 ```php
 public function testing(string $method = "get|post") : string {
     return "Testing URL";
