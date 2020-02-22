@@ -4,7 +4,7 @@ We created a system in which is easier for you to get data dynamically or static
 
 ### Initialize config
 
-You must import this namespace `use advanced\config\Config;`;
+You must import this namespace `use advanced\config\Config;`
 
 ```php
 use advanced\config\Config;
