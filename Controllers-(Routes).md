@@ -2,7 +2,7 @@
 
 **What are the primary routes?** Are routes that have no suffix before the method, for example, if you create a method testing() in the class, the method will be accessible with no suffix before the method for example 
 
-`public function testing(string $method = Router::GET) = "/testing"`
+`public function testing(string $method = Router::GET) stands for "/testing"`
 
 To create primary routes you will need to create a file named **mainController.php** on **/project/controllers/mainController.php** and create a class named **mainController** within the file extending the class **advanced\controllers\Controller**
 
