@@ -116,37 +116,28 @@ public function testing(string $method = "get|post") : string {
 ```
 
 ### Method arguments
-Method arguments are the arguments that are passed to the method through the URL, for example **/testing/firstArgument/secondArgument/thirdArgument** and infinitely amount of arguments you wanna add.
+Method arguments are the arguments that are passed to the method through the URL, for example, **/testing/firstArgument/secondArgument/thirdArgument** and infinitely amount of arguments you wanna add.
+
 The argument takes place of the variable of the position that it was declared on the URL **(It will never use the $method var)**.
-You can add an infinite amount of arguments into a method, it is valid, you can either declare it's type or leave it typeless.
-You can also add a default value to the arguments.
-**All the arguments MUST be declared after the $method var**
 
 Examples:
-This one only will work if method is GET.
+**All the arguments MUST be declared after the $method var**
 ```php
 public function testing(string $method = Request::GET, string $argumentName) : string {
-    return "Testing URL";
+    return "Argument passed: {$argumentName}";
 }
 ```
 
-This one only will work if method is POST.
+You can also add a default value to the arguments.
 ```php
-public function testing(string $method = Request::POST) : string {
-    return "Testing URL";
+public function testing(string $method = Request::GET, string $argumentName = "Default value") : string {
+    return "Argument passed: {$argumentName}";
 }
 ```
 
-This one will work on all method cases.
+You can add an infinite amount of arguments into a method, it is valid, you can either declare it's type or leaves it without a type.
 ```php
-public function testing(string $method = Request::ALL) : string {
-    return "Testing URL";
-}
-```
-
-This one will only work if the method is either GET or POST.
-```php
-public function testing(string $method = "get|post") : string {
-    return "Testing URL";
+public function testing(string $method = Request::GET, $argument, string $secondArgument = "Default value", string $thirdArgument = "Default value") : string {
+    return "{$argument}, {$secondArgument}, {$thirdArgument}";
 }
 ```
