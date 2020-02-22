@@ -81,3 +81,31 @@ Now test the routes by accessing these URLs:
 "/secondary/say" or "/secondary/say/WhateverTextYouWannaPut" 
 "/secondary/testing"
 ```
+
+### Method type
+Method type is changeable, if you wanna change it you can change `Request::GET` into the method that you wanna use, either a string or a Request constant.
+
+Examples:
+```php
+public function testing(string $method = Request::GET) : string {
+    return "Testing URL";
+}
+```
+
+```php
+public function testing(string $method = Request::POST) : string {
+    return "Testing URL";
+}
+```
+
+```php
+public function testing(string $method = Request::ALL) : string {
+    return "Testing URL";
+}
+```
+
+```php
+public function testing(string $method = "get|post") : string {
+    return "Testing URL";
+}
+```
