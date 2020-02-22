@@ -35,21 +35,22 @@ Now that we have it set up, we can process into create our first controller/rout
 namespace project\controllers;
 
 use advanced\controllers\Controller;
+use advanced\http\router\Request;
 
 /**
 * mainController class
 */
 class mainController extends Controller {
 
-    public function index(string $method = "*") : string {
+    public function index(string $method = Request::GENERAL) : string {
         return "First Advanced project";
     }
 
-    public function testing(string $method = "get", string $argument = "default value") : string {
+    public function testing(string $method = Request::GET, string $argument = "default value") : string {
         return "Testing URL: {$argument}";
     }
 
-    public function error404(string $method = "*") : string {
+    public function error404(string $method = Request::GENERAL) : string {
         return "Error 404";
     }
 }
