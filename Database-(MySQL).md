@@ -205,30 +205,30 @@ $database = Project::getDatabase();
 try {
     $import = $database->setup([
         "import" => [
-			"test" => [
-				"id" => "int(11) PRIMARY KEY AUTO_INCREMENT",
-				"name" => "text",
-				"description" => "text",
-				"timestamp" => "double(50, 0) DEFAULT 0"
-			],
-
-			"test2" => [
-				"id" => "int(11) PRIMARY KEY AUTO_INCREMENT",
-				"name" => "text",
-				"description" => "text",
-				"timestamp" => "double(50, 0) DEFAULT 0"
-			]
+		"test" => [
+		        "id" => "int(11) PRIMARY KEY AUTO_INCREMENT",
+			"name" => "text",
+			"description" => "text",
+			"timestamp" => "double(50, 0) DEFAULT 0"
 		],
 
-		"update" => [
-			"test" => [
-				"new_column" => "varchar(255)"
-			],
-		
-			"test2" => [
-				"new_column" => "varchar(255)"
-			]
+		"test2" => [
+			"id" => "int(11) PRIMARY KEY AUTO_INCREMENT",
+			"name" => "text",
+			"description" => "text",
+			"timestamp" => "double(50, 0) DEFAULT 0"
 		]
+	],
+
+	"update" => [
+		"test" => [
+			"new_column" => "varchar(255)"
+		],
+		
+		"test2" => [
+			"new_column" => "varchar(255)"
+		]
+	]
     ]);
 } catch (DatabaseException $e) {
     die($e->getMessage());
