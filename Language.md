@@ -11,4 +11,13 @@ use project\Project;
 Project::getLanguage->get("data");
 ```
 
+### Change browser language
+```php
+use advanced\components\Language;
+
+$language = new Language("en");
+
+Language::setLanguage($language);
+```
+
 The variable data will be translated into the available languages depending on the language that is set up and the value of it on the different languages files.
