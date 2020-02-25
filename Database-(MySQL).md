@@ -201,33 +201,7 @@ try {
 This method add columns into the tables if they are not in the table
 ```php
 try {
-    $import = $database->setup([
-        "import" => [
-			"test" => [
-				"id" => "int(11) PRIMARY KEY AUTO_INCREMENT",
-				"name" => "text",
-				"description" => "text",
-				"timestamp" => "double(50, 0) DEFAULT 0"
-			],
-
-			"test2" => [
-				"id" => "int(11) PRIMARY KEY AUTO_INCREMENT",
-				"name" => "text",
-				"description" => "text",
-				"timestamp" => "double(50, 0) DEFAULT 0"
-			]
-		],
-
-		"update" => [
-			"test" => [
-				"new_column" => "varchar(255)"
-			],
-		
-			"test2" => [
-				"new_column" => "varchar(255)"
-			]
-		]
-    ]);
+    $import = $database->setup(new Config(Database::getConfigPath()));
 } catch (DatabaseException $e) {
     die($e->getMessage());
 }
