@@ -201,7 +201,7 @@ try {
 This method add columns into the tables if they are not in the table
 ```php
 try {
-    $import = $database->setup(new Config(Database::getConfigPath()));
+    $database->setup(new Config(Database::getConfigPath()));
 } catch (DatabaseException $e) {
     die($e->getMessage());
 }
