@@ -277,7 +277,7 @@ try {
 ```
 
 ### Modify table
-This method add columns into the tables if they are not in the table and modify columns if they already exists.
+This method adds columns into the tables if they are not in the table and modify columns if they already exists.
 ```php
 use project\Project;
 
