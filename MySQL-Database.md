@@ -28,7 +28,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$sql->create()->table("names")->create([
+$sql->create("names")->create([
     "id" => "int(11) PRIMARY KEY AUTO_INCREMENT",
     "name" => "varchar(255)"
 ])->execute();
@@ -41,7 +41,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$add = $sql->addColumns()->table("names")->columns([
+$add = $sql->addColumns("names")->columns([
     "middle" => "varchar(255)",
     "last" => "varchar(255)"
 ])->execute();
@@ -60,7 +60,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$drop = $sql->dropColumns()->table("names")->columns(["middle", "last"])->execute();
+$drop = $sql->dropColumns("names")->columns(["middle", "last"])->execute();
 
 if ($drop) {
     echo "Columns dropped";
@@ -76,7 +76,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$drop = $sql->drop()->table("names")->execute();
+$drop = $sql->drop("names")->execute();
 
 if ($drop) {
     echo "Table dropped";
@@ -92,7 +92,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$truncate = $sql->truncate()->table("names")->execute();
+$truncate = $sql->truncate("names")->execute();
 
 if ($truncate) {
     echo "Table emptied";
@@ -108,7 +108,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select()->table("names")->execute();
+$select = $sql->select("names")->execute();
 
 $names = $select->fetchAll();
 
@@ -123,7 +123,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select()->table("names")->columns(["id", "name"])->execute();
+$select = $sql->select("names")->columns(["id", "name"])->execute();
 
 $names = $select->fetchAll();
 
@@ -141,7 +141,7 @@ $sql = Project::getSQL();
 $filteredId = 5;
 $filteredName = "Denzel"
 
-$select = $sql->select()->table("names")->where("id = ? and name = ?", [$filteredId, $filteredName])->execute();
+$select = $sql->select("names")->where("id = ? and name = ?", [$filteredId, $filteredName])->execute();
 
 $data = $select->fetch();
 
@@ -154,7 +154,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select()->table("left_table")->innerJoin("right_table")->on("left_table.id = right_table.id")->execute();
+$select = $sql->select("left_table")->innerJoin("right_table")->on("left_table.id = right_table.id")->execute();
 
 $values = $select->fetchAll();
 
@@ -169,7 +169,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select()->table("left_table")->leftJoin("right_table")->on("left_table.id = right_table.id")->execute();
+$select = $sql->select("left_table")->leftJoin("right_table")->on("left_table.id = right_table.id")->execute();
 
 $values = $select->fetchAll();
 
@@ -184,7 +184,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select()->table("left_table")->rightJoin("right_table")->on("left_table.id = right_table.id")->execute();
+$select = $sql->select("left_table")->rightJoin("right_table")->on("left_table.id = right_table.id")->execute();
 
 $values = $select->fetchAll();
 
@@ -200,7 +200,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$insert = $sql->insert()->table("names")->fields([
+$insert = $sql->insert("names")->fields([
     "name" => "Denzel",
     "middle" => "Code",
     "last" => "Advanced"
@@ -220,7 +220,7 @@ use project\Project;
  
 $sql = Project::getSQL();
 
-$update = $sql->update()->table("names")->fields([
+$update = $sql->update("names")->fields([
     "middle" => "Test",
     "last" => "Advanced"
 ])->where("name = ?", ["Denzel"])->execute();
@@ -239,7 +239,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$delete = $database->delete()->table("names")->where("name = ?", ["Denzel"]);
+$delete = $database->delete("names")->where("name = ?", ["Denzel"]);
 
 if ($delete) {
     echo "Name deleted";
