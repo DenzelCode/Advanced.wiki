@@ -28,7 +28,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$sql->create("names")->create([
+$sql->create("names")->columns([
     "id" => "int(11) PRIMARY KEY AUTO_INCREMENT",
     "name" => "varchar(255)"
 ])->execute();
