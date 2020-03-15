@@ -27,7 +27,7 @@ Create a table with the columns in the array
 $database = Project::getDatabase();
 
 $database->setTable("names")->create([
-    'id' => 'int(11) PRIMARY KEY AUTO_INCREMENT',
+    "id" => 'int(11) PRIMARY KEY AUTO_INCREMENT',
     "name" => "varchar(255)"
 ]);
 ```
@@ -130,7 +130,7 @@ $database = Project::getDatabase();
 
 $update = $database->setTable("names")->update([
     "name" => "Code"
-], "WHERE name = ?, ["Denzel"]);
+], "WHERE name = ?", ["Denzel"]);
 
 if ($update) {
     echo "Name updated";
@@ -144,7 +144,7 @@ Delete data from a table
 ```php
 $database = Project::getDatabase();
 
-$delete = $database->setTable("names")->delete("WHERE name = ?, ["Denzel"]);
+$delete = $database->setTable("names")->delete("WHERE name = ?", ["Denzel"]);
 
 if ($delete) {
     echo "Name deleted";
@@ -185,7 +185,7 @@ This method add columns into the tables if they are not in the table
 $database = Project::getDatabase();
 
 try {
-    $import = $database->updateImport([
+    $import = $database->modify([
         "test" => [
             "new_column" => "varchar(255)"
         ],
