@@ -39,9 +39,6 @@ Xampp [Windows](https://www.apachefriends.org/xampp-files/7.4.2/xampp-windows-x6
 * Denzel Code (Advanced main developer)
 * Soull Darknezz (Some folder structures, logo design, and code)
 
-## Documentation
-[Click here to go to the documentation](https://github.com/DenzelCode/Advanced/wiki)
-
 ## Licensing information
 This project is licensed under LGPL-3.0. Please see the [LICENSE](/LICENSE) file for details.
 
