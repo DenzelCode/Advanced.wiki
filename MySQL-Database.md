@@ -154,6 +154,21 @@ use project\Project;
 
 $sql = Project::getSQL();
 
+$select = $sql->select("left_table")->join("right_table")->on("left_table.id = right_table.id")->execute();
+
+$values = $select->fetchAll();
+
+foreach ($values as $value) {
+    var_dump($value);
+}
+```
+
+Select with inner join:
+```php
+use project\Project;
+
+$sql = Project::getSQL();
+
 $select = $sql->select("left_table")->innerJoin("right_table")->on("left_table.id = right_table.id")->execute();
 
 $values = $select->fetchAll();
