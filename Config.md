@@ -13,6 +13,14 @@ use advanced\config\Config;
 $config = new Config(Project::getConfigPath());
 ```
 
+You can replace the first argument in the object Config with the path of the config file that you want to create without the extension type.
+Example:
+```php
+use advanced\config\Config;
+
+$config = new Config("/serverpath/project/resources/config/database");
+```
+
 ### Set data and save
 ```php
 use advanced\config\Config;
