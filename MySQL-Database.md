@@ -29,7 +29,7 @@ use project\Project;
 $sql = Project::getSQL();
 
 $sql->create()->table("names")->create([
-    'id' => 'int(11) PRIMARY KEY AUTO_INCREMENT',
+    "id" => "int(11) PRIMARY KEY AUTO_INCREMENT",
     "name" => "varchar(255)"
 ])->execute();
 ```
@@ -42,7 +42,7 @@ use project\Project;
 $sql = Project::getSQL();
 
 $add = $sql->addColumns()->table("names")->columns([
-    'middle' => 'varchar(255)',
+    "middle" => "varchar(255)",
     "last" => "varchar(255)"
 ])->execute();
 
@@ -60,7 +60,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$drop = $sql->dropColumns->table("names")->columns(["middle", "last"])->execute();
+$drop = $sql->dropColumns()->table("names")->columns(["middle", "last"])->execute();
 
 if ($drop) {
     echo "Columns dropped";
@@ -102,13 +102,13 @@ if ($truncate) {
 ```
 
 ### Select a table
-Regular selection:
+Select with '*' as columns:
 ```php
 use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select()->table("names")->columns(['id', 'name'])->execute();
+$select = $sql->select()->table("names")->execute();
 
 $names = $select->fetchAll();
 
@@ -117,13 +117,13 @@ foreach ($names as $name) {
 }
 ```
 
-Select with '*' as columns:
+Select especific columns:
 ```php
 use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select()->table("names")->execute();
+$select = $sql->select()->table("names")->columns(["id", "name"])->execute();
 
 $names = $select->fetchAll();
 
@@ -145,7 +145,22 @@ $select = $sql->select()->table("names")->where("id = ? and name = ?", [$filtere
 
 $data = $select->fetch();
 
-echo $data['name'];
+echo $data["name"];
+```
+
+Select with join:
+```php
+use project\Project;
+
+$sql = Project::getSQL();
+
+$select = $sql->select()->table("names")->innerJoin()->execute();
+
+$names = $select->fetchAll();
+
+foreach ($names as $name) {
+    var_dump($name);
+}
 ```
 
 ### Insert data
