@@ -1,5 +1,7 @@
 ## Initialize
 
+### THIS IS NOT A GOOD PRACTICE ANYMORE AND DISCONTINUED YOU SHOULD USE THE NEW IMPLEMENTATION OF MYSQL CONNECTION [CLICK HERE](/Database-SQL-(OLD-Way))
+
 The MySQL instance used by Advanced is **PDO**
 
 To get started with the Database, you got to have a **MySQL Server** running, then we have to open the **/project/Project.php** file and add the following code into the **init** method.
