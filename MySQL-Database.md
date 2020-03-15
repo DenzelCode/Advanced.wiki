@@ -154,12 +154,42 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select()->table("names")->innerJoin()->execute();
+$select = $sql->select()->table("left_table")->innerJoin("right_table")->on("left_table.id = right_table.id")->execute();
 
-$names = $select->fetchAll();
+$values = $select->fetchAll();
 
-foreach ($names as $name) {
-    var_dump($name);
+foreach ($values as $value) {
+    var_dump($value);
+}
+```
+
+Select with left join:
+```php
+use project\Project;
+
+$sql = Project::getSQL();
+
+$select = $sql->select()->table("left_table")->leftJoin("right_table")->on("left_table.id = right_table.id")->execute();
+
+$values = $select->fetchAll();
+
+foreach ($values as $value) {
+    var_dump($value);
+}
+```
+
+Select with right join:
+```php
+use project\Project;
+
+$sql = Project::getSQL();
+
+$select = $sql->select()->table("left_table")->rightJoin("right_table")->on("left_table.id = right_table.id")->execute();
+
+$values = $select->fetchAll();
+
+foreach ($values as $value) {
+    var_dump($value);
 }
 ```
 
