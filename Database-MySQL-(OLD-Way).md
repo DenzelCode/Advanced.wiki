@@ -89,7 +89,7 @@ $select = $database->setTable("names")->select(['id', 'name']);
 $names = $select->fetchAll();
 
 foreach ($names as $name) {
-    echo "{$name}<br>";
+    var_dump($name);
 }
 ```
 
