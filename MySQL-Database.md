@@ -206,6 +206,20 @@ $values = $select->fetchAll();
 foreach ($values as $value) {
     var_dump($value);
 }
+
+Select with full join:
+```php
+use project\Project;
+
+$sql = Project::getSQL();
+
+$select = $sql->select("left_table")->fullJoin("right_table")->on("left_table.id = right_table.id")->execute();
+
+$values = $select->fetchAll();
+
+foreach ($values as $value) {
+    var_dump($value);
+}
 ```
 
 ### Insert data
