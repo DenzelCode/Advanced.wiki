@@ -203,10 +203,12 @@ if ($delete) {
 ### Import table
 This method creates all the tables listed if they not exist
 ```php
-$database = Project::getDatabase();
+use project\Project;
+
+$sql = Project::getSQL();
 
 try {
-    $import = $database->import([
+    $import = $sql->import([
         "test" => [
             "id" => "int(11) PRIMARY KEY AUTO_INCREMENT",
             "name" => "text",
@@ -229,10 +231,12 @@ try {
 ### Update import table
 This method add columns into the tables if they are not in the table
 ```php
-$database = Project::getDatabase();
+use project\Project;
+
+$sql = Project::getSQL();
 
 try {
-    $import = $database->updateImport([
+    $import = $sql->modify([
         "test" => [
             "new_column" => "varchar(255)"
         ],
@@ -249,8 +253,12 @@ try {
 ### Update import table
 This method add columns into the tables if they are not in the table
 ```php
+use project\Project;
+
+$sql = Project::getSQL();
+
 try {
-    $database->setup(new Config(Database::getConfigPath()));
+    $sql->setup(new Config(Database::getConfigPath()));
 } catch (DatabaseException $e) {
     die($e->getMessage());
 }
