@@ -60,7 +60,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$drop = $sql->dropColumns->table("names")->columns(["middle", "last"]);
+$drop = $sql->dropColumns->table("names")->columns(["middle", "last"])->execute();
 
 if ($drop) {
     echo "Columns dropped";
@@ -72,41 +72,76 @@ if ($drop) {
 ### Drop a table
 Delete the table
 ```php
-$database = Project::getDatabase();
+use project\Project;
 
-$database->setTable("names")->drop();
+$sql = Project::getSQL();
+
+$drop = $sql->drop()->table("names")->execute();
+
+if ($drop) {
+    echo "Table dropped";
+} else {
+    echo "Table coudn't be dropped";
+}
 ```
 
 ### Truncate a table
 Delete all data from the table
 ```php
-$database = Project::getDatabase();
+use project\Project;
 
-$database->setTable("names")->truncate();
+$sql = Project::getSQL();
+
+$truncate = $sql->truncate()->table("names")->execute();
+
+if ($truncate) {
+    echo "Table emptied";
+} else {
+    echo "Table coudn't be emptied";
+}
 ```
 
 ### Select a table
 Regular selection:
 ```php
-$database = Project::getDatabase();
+use project\Project;
 
-$select = $database->setTable("names")->select(['id', 'name']);
+$sql = Project::getSQL();
+
+$select = $sql->select()->table("names")->columns(['id', 'name'])->execute();
 
 $names = $select->fetchAll();
 
 foreach ($names as $name) {
-    echo "{$name}<br>";
+    var_dump($name);
+}
+```
+
+Select with '*' as columns:
+```php
+use project\Project;
+
+$sql = Project::getSQL();
+
+$select = $sql->select()->table("names")->execute();
+
+$names = $select->fetchAll();
+
+foreach ($names as $name) {
+    var_dump($name);
 }
 ```
 
 Select with where:
 ```php
-$database = Project::getDatabase();
+use project\Project;
+
+$sql = Project::getSQL();
 
 $filteredId = 5;
 $filteredName = "Denzel"
 
-$select = $database->setTable("names")->select(['*'], "WHERE id = ? AND name = ?", [$filteredId, $filteredName]);
+$select = $sql->select()->table("names")->where("id = ? and name = ?", [$filteredId, $filteredName])->execute();
 
 $data = $select->fetch();
 
@@ -116,11 +151,13 @@ echo $data['name'];
 ### Insert data
 Insert data into a table
 ```php
-$database = Project::getDatabase();
+use project\Project;
 
-$insert = $database->setTable("names")->insert([
+$sql = Project::getSQL();
+
+$insert = $sql->insert()->table("names")->fields([
     "name" => "Denzel"
-]);
+])->execute();
 
 if ($insert) {
     echo "Name inserted";
@@ -132,11 +169,13 @@ if ($insert) {
 ### Update data
 Modify data from a table
 ```php
-$database = Project::getDatabase();
+use project\Project;
 
-$update = $database->setTable("names")->update([
+$sql = Project::getSQL();
+
+$update = $sql->update()->table("names")->fields([
     "name" => "Code"
-], "WHERE name = ?, ["Denzel"]);
+])->where("name = ?", ["Denzel"])->execute();
 
 if ($update) {
     echo "Name updated";
@@ -148,9 +187,11 @@ if ($update) {
 ### Delete data
 Delete data from a table
 ```php
-$database = Project::getDatabase();
+use project\Project;
 
-$delete = $database->setTable("names")->delete("WHERE name = ?, ["Denzel"]);
+$sql = Project::getSQL();
+
+$delete = $database->delete()->table("names")->where("name = ?", ["Denzel"]);
 
 if ($delete) {
     echo "Name deleted";
