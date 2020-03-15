@@ -2,7 +2,7 @@
 
 ### THIS IS NOT A GOOD PRACTICE ANYMORE AND DISCONTINUED YOU SHOULD USE THE NEW IMPLEMENTATION OF MYSQL CONNECTION [CLICK HERE](MySQL-Database)
 
-The MySQL instance used by Advanced is **PDO**
+Advanced uses **PDO** as a MySQL connection provider.
 
 To get started with the Database, you got to have a **MySQL Server** running, then we have to open the **/project/Project.php** file and add the following code into the **init** method.
 
