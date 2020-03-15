@@ -201,7 +201,9 @@ use project\Project;
 $sql = Project::getSQL();
 
 $insert = $sql->insert()->table("names")->fields([
-    "name" => "Denzel"
+    "name" => "Denzel",
+    "middle" => "Code",
+    "last" => "Advanced"
 ])->execute();
 
 if ($insert) {
@@ -219,7 +221,8 @@ use project\Project;
 $sql = Project::getSQL();
 
 $update = $sql->update()->table("names")->fields([
-    "name" => "Code"
+    "middle" => "Test",
+    "last" => "Advanced"
 ])->where("name = ?", ["Denzel"])->execute();
 
 if ($update) {
