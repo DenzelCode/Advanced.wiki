@@ -179,8 +179,8 @@ try {
 }
 ```
 
-### Update import table
-This method add columns into the tables if they are not in the table
+### Modify table
+This method add columns into the tables if they are not in the table and modify columns if they already exists.
 ```php
 $database = Project::getDatabase();
 
@@ -199,12 +199,31 @@ try {
 }
 ```
 
-### Update import table
-This method add columns into the tables if they are not in the table
+### Setup database
+This method add columns into the tables if they are not in and modify table if the column doesn't match.
 ```php
+$database = Project::getDatabase();
+
 try {
     $database->setup(new Config(Database::getConfigPath()));
 } catch (DatabaseException $e) {
     die($e->getMessage());
+}
+```
+
+Format for file **"project/resources/config/database.json"**:
+```json
+{
+    "import": {
+        "table": {
+            "id": "int(11) PRIMARY KEY AUTO_INCREMENT",
+            "name": "varchar(125)"
+        }
+    },
+    "modify": {
+        "table": {
+            "column": "varchar(555)"
+        }
+    }
 }
 ```
