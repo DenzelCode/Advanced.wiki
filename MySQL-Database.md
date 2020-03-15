@@ -217,7 +217,7 @@ if ($insert) {
 Modify data from a table
 ```php
 use project\Project;
-
+ 
 $sql = Project::getSQL();
 
 $update = $sql->update()->table("names")->fields([
@@ -276,15 +276,15 @@ try {
 }
 ```
 
-### Update import table
-This method add columns into the tables if they are not in the table
+### Modify table
+This method add columns into the tables if they are not in the table and modify columns if they already exists.
 ```php
 use project\Project;
 
 $sql = Project::getSQL();
 
 try {
-    $import = $sql->modify([
+    $modify = $sql->modify([
         "test" => [
             "new_column" => "varchar(255)"
         ],
@@ -298,8 +298,8 @@ try {
 }
 ```
 
-### Update import table
-This method add columns into the tables if they are not in the table
+### Setup database
+This method add columns into the tables if they are not in and modify table if the column doesn't match.
 ```php
 use project\Project;
 
@@ -309,5 +309,22 @@ try {
     $sql->setup(new Config(Database::getConfigPath()));
 } catch (DatabaseException $e) {
     die($e->getMessage());
+}
+```
+
+Format for file **"project/resources/config/database.json"**:
+```json
+{
+    "import": {
+        "table": {
+            "id": "int(11) PRIMARY KEY AUTO_INCREMENT",
+            "name": "varchar(125)"
+        }
+    },
+    "modify": {
+        "table": {
+            "column": "varchar(555)"
+        }
+    }
 }
 ```
