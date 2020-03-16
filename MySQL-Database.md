@@ -108,9 +108,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select("names")->execute();
-
-$names = $select->fetchAll();
+$names = $sql->select("names")->fetchAll();
 
 foreach ($names as $name) {
     var_dump($name);
@@ -123,9 +121,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select("names")->columns(["id", "name"])->execute();
-
-$names = $select->fetchAll();
+$names = $sql->select("names")->columns(["id", "name"])->fetchAll();
 
 foreach ($names as $name) {
     var_dump($name);
@@ -141,9 +137,7 @@ $sql = Project::getSQL();
 $filteredId = 5;
 $filteredName = "Denzel"
 
-$select = $sql->select("names")->where("id = ? and name = ?", [$filteredId, $filteredName])->execute();
-
-$data = $select->fetch();
+$data = $sql->select("names")->where("id = ? and name = ?", [$filteredId, $filteredName])->fetch();
 
 echo $data["name"];
 ```
@@ -154,9 +148,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select("left_table")->join("right_table")->on("left_table.id = right_table.id")->execute();
-
-$values = $select->fetchAll();
+$values = $sql->select("left_table")->join("right_table")->on("left_table.id = right_table.id")->fetchAll();
 
 foreach ($values as $value) {
     var_dump($value);
@@ -169,9 +161,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select("left_table")->innerJoin("right_table")->on("left_table.id = right_table.id")->execute();
-
-$values = $select->fetchAll();
+$values = $sql->select("left_table")->innerJoin("right_table")->on("left_table.id = right_table.id")->fetchAll();
 
 foreach ($values as $value) {
     var_dump($value);
@@ -184,9 +174,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select("left_table")->leftJoin("right_table")->on("left_table.id = right_table.id")->execute();
-
-$values = $select->fetchAll();
+$values = $sql->select("left_table")->leftJoin("right_table")->on("left_table.id = right_table.id")->fetchAll();
 
 foreach ($values as $value) {
     var_dump($value);
@@ -199,9 +187,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select("left_table")->rightJoin("right_table")->on("left_table.id = right_table.id")->execute();
-
-$values = $select->fetchAll();
+$values = $sql->select("left_table")->rightJoin("right_table")->on("left_table.id = right_table.id")->fetchAll();
 
 foreach ($values as $value) {
     var_dump($value);
@@ -213,9 +199,7 @@ use project\Project;
 
 $sql = Project::getSQL();
 
-$select = $sql->select("left_table")->fullJoin("right_table")->on("left_table.id = right_table.id")->execute();
-
-$values = $select->fetchAll();
+$values = $sql->select("left_table")->fullJoin("right_table")->on("left_table.id = right_table.id")->fetchAll();
 
 foreach ($values as $value) {
     var_dump($value);
