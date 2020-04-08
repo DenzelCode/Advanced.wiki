@@ -6,6 +6,7 @@ To get started with Advanced MySQL, you gotta have a **MySQL Server** running, t
 
 ```php
 use advanced\data\sql\MySQL;
+use advanced\exceptions\DatabaseException;
 
 try {
     // Initialize database
