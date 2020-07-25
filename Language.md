@@ -11,6 +11,25 @@ use project\Project;
 Project::getLanguage()->get("data");
 ```
 
+### Multidimensional object
+en.json
+```json
+{
+    "multidimentional": {
+        "object": {
+            "here": "Testing"
+        }
+    }
+}
+```
+
+```php
+use project\Project;
+
+Project::getLanguage()->get("multidimentional.object.here");
+```
+Output: Testing
+
 ### Change browser language
 ```php
 use advanced\components\Language;
