@@ -260,6 +260,9 @@ class mainController extends Controller {
         // or
         $this->setResponseCode(200);
 
+        // Redirect to another URL.
+        $this->response->redirect("/page");
+
         // Use this method to change the content type of the route, pass a content type as a parameter.
         $this->response->setContentType("text/html");
 
