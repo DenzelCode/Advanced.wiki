@@ -271,8 +271,11 @@ class mainController extends Controller {
 
         var_dump($json);
 
-        // Get more information about advanced\http\router\Router and advanced\http\router\Response on the definition of its classes
+        // Get more information about advanced\http\router\Router and advanced\http\Response on the declaration of its classes
     }
 }
 
 ```
+
+[advanced\http\router\Router declaration](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/http/router/Router.php)
+[advanced\http\Response declaration](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/http/Response.php)
