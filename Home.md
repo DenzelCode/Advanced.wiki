@@ -15,22 +15,33 @@ Get started with Advanced and see what else it can provide you.
 
 ## Installation
 Composer:
+
 ```
 mkdir new-folder
 
 cd new-folder
 
 composer create-project denzelcode/advanced .
+
+cd project/public
+
+php -S localhost:8000
 ```
 
 Git:
+
 ```
 mkdir new-folder
 
 cd new-folder
 
 git clone git@github.com:DenzelCode/Advanced.git .
+
+cd project/public
+
+php -S localhost:8000
 ```
+
 ## Requirements
 * PHP 7.2.0
 * Apache Server
