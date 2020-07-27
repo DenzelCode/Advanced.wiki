@@ -5,7 +5,7 @@ Advanced uses **PDO** as a MySQL connection provider.
 To get started with Advanced MySQL, you gotta have a **MySQL Server** running, then we have to open the **/project/Project.php** file and add the following code into **init()**.
 
 ```php
-use advanced\data\sql\MySQL;
+use advanced\sql\MySQL;
 use advanced\exceptions\DatabaseException;
 
 try {
