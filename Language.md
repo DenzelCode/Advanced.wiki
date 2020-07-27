@@ -32,7 +32,7 @@ Output: Testing
 
 ### Change browser language
 ```php
-use advanced\components\Language;
+use advanced\language\Language;
 
 $language = new Language("en");
 
