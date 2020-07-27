@@ -151,3 +151,126 @@ public function testing(string $method = Request::GET, string $argumentName = "T
     return "Argument passed: {$argumentName}";
 }
 ```
+
+Methods can you can use inside a controller.
+```php
+<?php 
+
+namespace project\controllers;
+
+use advanced\controllers\Controller;
+use advanced\http\router\Request;
+
+/**
+* mainController class
+*/
+class mainController extends Controller {
+
+    public function index(string $method = Request::ALL) : void {
+        /*
+         * Request
+         */
+
+        // Use this method to get the user's IP.
+        $ip = $this->request->getIp();
+
+        var_dump($ip);
+
+        // Use this method to get POST parameters:
+        /**
+         * @param string|string[] $parameter name/names of the POST parameters that you want to get.
+         * @param mixed $default Default value on the POST parameter.
+         * @param boolean $common True = $_POST, False = php://input.
+         */
+
+        // Single value from $_POST
+        $post_value = $this->request->post('value', "default value");
+
+        var_dump($post_value);
+
+        // Couple value from $_POST
+        $post_value = $this->request->post([
+            "value1" => "default value",
+            "value2" => null,
+            "value3" => null
+            "value4" => null
+        ]);
+
+        // Single value from php://input
+        $post_value = $this->request->post('value', null, false);
+
+        var_dump($post_value);
+
+        // Couple value from php://input
+        $post_values = $this->request->post([
+            "value1" => "default value",
+            "value2" => null,
+            "value3" => null
+            "value4" => null
+        ], null, false);
+
+        var_dump($post_values);
+
+        // Use this method to get GET parameters:
+        /**
+         * @param string|string[] $parameter name/names of the GET parameters that you want to get.
+         * @param mixed $default Default value on the GET parameter.
+         * @return mixed
+         */
+
+        // Single value from $_GET
+        $get_value = $this->request->get("value", "default value");
+
+        var_dump($get_value);
+
+        // Couple value from $_GET
+        $get_values = $this->request->get([
+            "value1" => "default value",
+            "value2" => null,
+            "value3" => null
+            "value4" => null
+        ]);
+
+        var_dump($get_values);
+
+        // Upload file (null when no file is attached):
+        $file = $this->request->file('nameOfTheFileInput');
+
+        echo "File name: {$file->getName()}";
+
+        $file->upload("/path/to/file.php");
+
+        // Upload mutliple files (empty array when no file is attached).
+        $files = $this->request->file('nameOfTheFileInput');
+
+        for ($files as $file) {
+            echo "File name: {$file->getName()}";
+
+            $file->upload("/path/to/file.php")
+        }
+
+        /*
+         * Response
+         */
+
+        // Both of these methods are used to change the response code:
+        $this->response->setCode(200);
+        // or
+        $this->setResponseCode(200);
+
+        // Use this method to change the content type of the route, pass a content type as a parameter.
+        $this->response->setContentType("text/html");
+
+        // Use this method to set the content type to "text/json" and return a string JSON format of the array passed as a parameter.
+        $json = $this->response->json([
+            "type" => "success",
+            "message" => "Request processed succesfully!"
+        ]);
+
+        var_dump($json);
+
+        // Get more information about advanced\http\router\Router and advanced\http\router\Response on the definition of its classes
+    }
+}
+
+```
