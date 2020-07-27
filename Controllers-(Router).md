@@ -278,4 +278,5 @@ class mainController extends Controller {
 ```
 
 [advanced\http\router\Router declaration](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/http/router/Router.php)
+
 [advanced\http\Response declaration](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/http/Response.php)
