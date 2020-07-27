@@ -7,7 +7,7 @@ Advanced Micro Framework is a PHP Object Oriented framework that make your life 
 
 Get started with Advanced and see what else it can provide you.
 
-[Get started](https://github.com/DenzelCode/Advanced/wiki/Get-started)
+[Get started](/Get-started)
 
 ## Discussion/Help
 - [Discord](https://discord.gg/T7PsB5z)
