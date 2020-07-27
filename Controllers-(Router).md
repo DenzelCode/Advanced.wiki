@@ -153,6 +153,8 @@ public function testing(string $method = Request::GET, string $argumentName = "T
 ```
 
 Methods can you can use inside a controller.
+
+### Router/Response methods.
 ```php
 <?php 
 
