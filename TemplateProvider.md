@@ -63,3 +63,17 @@ echo TemplateProvider::get("testing");
 
 ### Extra
 ![extra](https://i.imgur.com/YMSW1wx.png)
+
+### Templates default parameters (default variables)
+- **$title** - Undefined (string).
+- **$bootstrap** - returns a [advanced\Bootstrap](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/Bootstrap.php) instance.
+- **$language** - returns a [advanced\language\Language](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/language/Language.php) instance.
+- **$template** - returns a [advanced\template\TemplateProvider](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/template/TemplateProvider.php) instance.
+- **$isAuthenticated** - returns a boolean true if the user is authenticated, false if is not authenticated (boolean).
+- **$auth** - returns a [advanced\user\auth\Auth](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/user/auth/Auth.php) instance.
+- **$authUser** - returns an instance of the user authenticated [advanced\user\User](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/user/User.php) or [advanced\user\User](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/user/Guest.php).
+- **$config** - returns an instance of the main config [advanced\config\Config](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/config/Config.php).
+- **$url** - returns the URL of the website (string).
+- **$database** - returns an instance of the current database connection (Deprecated) [advanced\data\Database](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/data/Database.php).
+- **$sql** - returns an instance of the current SQL connection [advanced\sql\SQL](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/sql/SQL.php).
+- **$userFactory** - returns an instance of the UserFactory [advanced\user\UserFactory](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/user/UserFactory.php).
