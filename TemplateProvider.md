@@ -13,8 +13,8 @@ use advanced\template\TemplateProvider;
 echo TemplateProvider::get("testing");
 ```
 
-### Get templates by array
-Get an specific amount of templates using an array.
+### Get templates by an array
+Get a specific amount of templates using an array.
 ```php
 use advanced\template\TemplateProvider;
 
@@ -34,7 +34,7 @@ echo TemplateProvider::get("testing");
 ### Set parameter
 Set a parameter into the template. 
 if you use {@test} on the template it will appear "Value".
-If you use {@value} on the template it will appest "Test".
+If you use {@value} on the template it will appear "Test".
 ```php
 use advanced\body\TemplateProvider;
 
