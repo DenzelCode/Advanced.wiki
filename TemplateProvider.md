@@ -65,6 +65,7 @@ echo TemplateProvider::get("testing");
 ![extra](https://i.imgur.com/YMSW1wx.png)
 
 ### Templates default parameters (default variables)
+You can use this parameters in all of your templates.
 - **$title** - Undefined (string).
 - **$bootstrap** - returns a [advanced\Bootstrap](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/Bootstrap.php) instance.
 - **$language** - returns a [advanced\language\Language](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/language/Language.php) instance.
