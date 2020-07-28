@@ -9,6 +9,29 @@ Every user is identified as an object [advanced\user\User](https://github.com/De
 -->
 [advanced\user\User](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/user/User.php)
 
+### Create an user account.
+```php
+use advanced\Bootstrap;
+
+$username = "DenzelCode";
+$password = "test1234";
+$remember = false;
+$email = "name@example.com";
+
+$user = Bootstrap::getUserFactory()->createUser([
+    "username" => $username,
+    "password" => Auth::hash($password),
+    "mail" => $email,
+    "account_created" => time(),
+    "ip_reg" => Request::getIp(),
+    "ip_last" => Request::getIp(),
+    "gender" => "M",
+    "last_used" => time()
+]);
+
+echo "{$user->getName()} successfully created!";
+```
+
 ### Get user by username
 ```php
 use advanced\Bootstrap;
@@ -168,9 +191,9 @@ if ($user == null) {
     echo "User {$username} was not found.";
 } else {
     // Second atgument is to enable/disable cookie session (Remember account in browser).
-    $user->authenticate($password, $remember);
+    $auth = $user->authenticate($password, $remember);
 
-    if () {
+    if ($auth) {
         echo "Welcome back {$user->getName()}!";
     } else {
         echo "Password provided for {$user->getName()} is invalid.";
@@ -178,28 +201,31 @@ if ($user == null) {
 }
 ```
 
-### Create an user account.
+### Check if there is a session authenticated. (Check if user is logged)
 ```php
-use advanced\Bootstrap;
+use advanced\user\auth\Auth;
 
-$username = "DenzelCode";
-$password = "test1234";
-$remember = false;
-$email = "name@example.com";
-
-$user = Bootstrap::getUserFactory()->createUser([
-    "username" => $username,
-    "password" => Auth::hash($password),
-    "mail" => $email,
-    "account_created" => time(),
-    "ip_reg" => Request::getIp(),
-    "ip_last" => Request::getIp(),
-    "gender" => "M",
-    "last_used" => time()
-]);
-
-echo "{$user->getName()} successfully created!";
+if (Auth::isAuthenticated()) {
+    echo "User is authenticated!";
+} else {
+    echo "User is not authenticated.";
+}
 ```
+
+### Get authenticated user.
+```php
+use advanced\user\auth\Auth;
+
+$user = Auth::getUser();
+
+if (Auth::isAuthenticated()) {
+    echo "User is authenticated, username: {$user->getName()}";
+} else {
+    echo "User is not authenticated but you still receive a Guest object: {$user->getName()}";
+}
+```
+
+[advanced\user\Guest](https://github.com/DenzelCode/Advanced/blob/master/micro-advanced/user/Guest.php)
 
 ### Example of a login and register.
 
@@ -521,7 +547,6 @@ project/template/views/main/index.atpl
 ```
 
 project/resources/languages/en.json
-
 ```json
 {
     "title": {
@@ -591,5 +616,4 @@ project/resources/languages/en.json
         }
     }
 }
-```
 ```
