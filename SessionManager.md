@@ -20,6 +20,7 @@ SessionManager::get("data");
 ```php
 use advanced\session\SessionManager;
 
+// The third parameter is a boolean that defines if it is a cookie or not. Default: false
 SessionManager::get("data", true);
 ```
 
@@ -41,7 +42,7 @@ SessionManager::set("data", "value");
 ```php
 use advanced\session\SessionManager;
 
-// The third parameter is a boolean that defines if is a cookie or not. Default: false
+// The third parameter is a boolean that defines if it is a cookie or not. Default: false
 SessionManager::set("data", "value", true);
 ```
 
@@ -58,8 +59,7 @@ SessionManager::setByArray([
 ### Set cookie by array.
 ```php
 use advanced\session\SessionManager;
-
-// The third parameter is a boolean that defines if is a cookie or not. Default: false
+// The third parameter is a boolean that defines if it is a cookie or not. Default: false
 SessionManager::setByArray([
     "name" => "value",
     "name2" => "value2"
@@ -70,7 +70,6 @@ SessionManager::setByArray([
 ```php
 use advanced\session\SessionManager;
 
-// The third parameter is a boolean that defines if is a cookie or not. Default: false
 SessionManager::delete("data");
 ```
 
@@ -78,7 +77,7 @@ SessionManager::delete("data");
 ```php
 use advanced\session\SessionManager;
 
-// The third parameter is a boolean that defines if is a cookie or not. Default: false
+// The third parameter is a boolean that defines if it is a cookie or not. Default: false
 SessionManager::delete("data", true);
 ```
 
@@ -86,7 +85,6 @@ SessionManager::delete("data", true);
 ```php
 use advanced\session\SessionManager;
 
-// The third parameter is a boolean that defines if is a cookie or not. Default: false
 SessionManager::deleteByArray(["data", "data1"]);
 ```
 
@@ -94,7 +92,7 @@ SessionManager::deleteByArray(["data", "data1"]);
 ```php
 use advanced\session\SessionManager;
 
-// The third parameter is a boolean that defines if is a cookie or not. Default: false
+// The third parameter is a boolean that defines if it is a cookie or not. Default: false
 SessionManager::deleteByArray(["data", "data1"], true);
 ```
 
