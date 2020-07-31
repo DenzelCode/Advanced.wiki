@@ -25,7 +25,7 @@ Linux/Mac OS (Unix):
 sudo chmod -R 777 new-folder
 ```
 
-Windows
+Windows:
 
 ```
 CACLS new-folder /e /p Everyone:R
