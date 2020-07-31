@@ -1,6 +1,6 @@
 ## SessionManager
 
-Manage the sessions created on the application.
+Manage sessions of the application.
 
 ### Init session 
 ```php
@@ -30,14 +30,14 @@ use advanced\session\SessionManager;
 SessionManager::set("data", "value");
 ```
 
-### Set session by array.
+### Set sessions by array.
 ```php
 use advanced\session\SessionManager;
 
 SessionManager::setByArray([
     "name" => "value",
     "name2" => "value2"
-], "value");
+]);
 ```
 
 ### Delete session by name.
@@ -47,7 +47,7 @@ use advanced\session\SessionManager;
 SessionManager::delete("data");
 ```
 
-### Delete session by array.
+### Delete sessions by array.
 ```php
 use advanced\session\SessionManager;
 
