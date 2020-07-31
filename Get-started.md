@@ -1,6 +1,6 @@
 ## Get started
 
-To get started it's easy, you just have to have an apache server started, or a server that runs PHP, for example, **XAMPP** or **IIS**, then just download and extract the source code from Advanced into the root directory of your server or download advanced using the command line:
+To get started it's easy, you just have to have an apache server started, or a server that runs PHP, for example, **XAMPP** or **IIS**, then install advanced using the command line:
 
 Composer:
 
@@ -16,18 +16,18 @@ cd project/public
 php -S localhost:8000
 ```
 
-Git:
+**THIS IS IMPORTANT**
+If Advanced file system is not working properly remember to add writing and reading permissions to the directory where you want to install the framework!
+
+Linux/Mac OS (Unix):
 
 ```
-mkdir new-folder
+sudo chmod -R 777 new-folder
+```
 
-cd new-folder
-
-git clone git@github.com:DenzelCode/Advanced.git .
-
-cd project/public
-
-php -S localhost:8000
+```
+CACLS new-folder /e /p Everyone:R
+CACLS new-folder /e /p Everyone:W
 ```
 
 ## Welcome to the Advanced family
